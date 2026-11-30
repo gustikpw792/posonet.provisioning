@@ -903,6 +903,8 @@ _handled by %s_";
 			?? $_SERVER['REMOTE_ADDR']
 			?? null;
 
+		$access_via = $_SERVER['REMOTE_ADDR'];
+
 		// Jika HTTP_X_FORWARDED_FOR berisi beberapa IP (chaining proxy), ambil IP pertama
 		if ($remote_ip && strpos($remote_ip, ',') !== false) {
 			$remote_ip = trim(explode(',', $remote_ip)[0]);
@@ -917,9 +919,10 @@ _handled by %s_";
 		if (!$remote_ip || !filter_var($remote_ip, FILTER_VALIDATE_IP)) {
 			return [
 				'public_access' => false,
-				'message'       => 'IP Remote tidak valid atau tidak terdeteksi',
+				'message'       => '3. IP Remote tidak valid atau tidak terdeteksi',
 				'server_ip'     => $server_ip,
-				'remote_ip'     => $remote_ip
+				'remote_ip'     => $remote_ip,
+				'access_via'     => $access_via,
 			];
 		}
 
@@ -927,9 +930,10 @@ _handled by %s_";
 		if ($remote_ip === $server_ip || $remote_ip === '127.0.0.1' || $remote_ip === '::1') {
 			return [
 				'public_access' => false,
-				'message'       => 'Accessed locally (Same Server/Loopback)',
+				'message'       => '4. Accessed locally (Same Server/Loopback)',
 				'server_ip'     => $server_ip,
-				'remote_ip'     => $remote_ip
+				'remote_ip'     => $remote_ip,
+				'access_via'     => $access_via,
 			];
 		}
 
@@ -941,16 +945,25 @@ _handled by %s_";
 			FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
 		) !== false;
 
+		if ($is_public) {
+			$remote_ip = $_SERVER['HTTP_HOST'];
+			$access_via = $_SERVER['REMOTE_ADDR'];
+		}
+
 		return [
 			'public_access' => $is_public,
 			'message'       => $is_public ? 'Accessed via public IP' : 'Accessed via private IP',
 			'server_ip'     => $server_ip,
-			'remote_ip'     => $remote_ip
+			'remote_ip'     => $remote_ip,
+			'access_via'     => $access_via,
 		];
 	}
 
 
-	
+	public function ispublic()
+	{
+		echo json_encode($this->_is_public_ip_access());
+	}
 
 	/***
 	 * CHECK ONT MANUAL DELETE
