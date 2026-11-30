@@ -836,7 +836,7 @@ _handled by %s_";
 		$get_remote_state = $this->db->query("SELECT onu_type, remote_web_state FROM pelanggan WHERE gpon_onu=?",[$gpon_onu])->row();
 
 		if ($get_remote_state->remote_web_state !== 'enabled') {
-			if ($get_remote_state->onu_type !== 'FIBERHOME') {
+			if ($get_remote_state->onu_type != 'FIBERHOME') {
 				
 				$request = $this->api->remote_onu($gpon_onu, 'enable', $host_id);
 	

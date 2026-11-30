@@ -744,8 +744,14 @@
   }
 
   function onustate(mode = '') {
+    var btn = $('#btn-force-onustate');
+    var icon = btn.find('i');
+
     if (mode == 'force') {
       notif('Silahkan tunggu beberapa saat!', 'Force ONUSTATE', 'warning');
+      // 1. Mulai animasi berputar & nonaktifkan tombol
+      icon.addClass('fa-spin');
+      btn.prop('disabled', true);
     }
 
     const payload = mode ? {
@@ -753,30 +759,39 @@
     } : {};
 
     $.post(
-      "<?= site_url('api_rest_client/onustate') ?>",
-      payload,
-      function(data, status) {
-        if (status) {
-          // $('.v_online').html(data.online);
-          // $('.v_offline').html(data.offline);
-          $('.v_ont').html(data.total);
+        "<?= site_url('api_rest_client/onustate') ?>",
+        payload,
+        function(data, status) {
+          if (status) {
+            // $('.v_online').html(data.online);
+            // $('.v_offline').html(data.offline);
+            $('.v_ont').html(data.total);
 
-          if (data.total_los > 0) {
-            $('.v_los').html(data.los);
-            $('#btnLos').show();
-          }
-          if (data.total_no_internet > 0) {
-            $('#btnNoInet').show();
-            $('.v_no_internet').html('NO-INET ' + data.total_no_internet);
-          }
+            if (data.total_los > 0) {
+              $('.v_los').html(data.los);
+              $('#btnLos').show();
+            }
+            if (data.total_no_internet > 0) {
+              $('#btnNoInet').show();
+              $('.v_no_internet').html('NO-INET ' + data.total_no_internet);
+            }
 
-          reload_table();
-        } else {
-          notif('Error getting ontphase', 'Status ONT', 'error');
-          $('#iboxToggle .collapse-link').click();
-        }
-      },
-      'json')
+            reload_table();
+          } else {
+            notif('Error getting ontphase', 'Status ONT', 'error');
+            $('#iboxToggle .collapse-link').click();
+          }
+        },
+        'json')
+      .fail(function() {
+        // Menangani jika terjadi error HTTP (500, 404, timeout, dll)
+        notif('Gagal terhubung ke server', 'Status ONT', 'error');
+      })
+      .always(function() {
+        // 3. Hentikan animasi & aktifkan tombol kembali SETELAH $.post selesai
+        icon.removeClass('fa-spin');
+        btn.prop('disabled', false);
+      });
   }
 
   var tbl_offline;
