@@ -21,4 +21,5 @@ assets/tempQr/img/*
 app/config/config.php
 app/config/database.php
 app/config/redis.php
+app/libraries/fpdf/*
 composer.lock
