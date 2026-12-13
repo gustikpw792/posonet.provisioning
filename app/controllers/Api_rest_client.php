@@ -835,7 +835,7 @@ _handled by %s_";
 		// cek apakah security remote sudah terbuka?
 		$get_remote_state = $this->db->query("SELECT onu_type, remote_web_state FROM pelanggan WHERE gpon_onu=?",[$gpon_onu])->row();
 
-		if ($get_remote_state->remote_web_state !== 'enabled') {
+		if ($get_remote_state->remote_web_state != 'enabled') {
 			if ($get_remote_state->onu_type != 'FIBERHOME') {
 				
 				$request = $this->api->remote_onu($gpon_onu, 'enable', $host_id);
@@ -849,7 +849,7 @@ _handled by %s_";
 					$ipRemote = $request->ip_address;
 				}
 
-				$query = $this->db->query("UPDATE pelanggan 
+				$this->db->query("UPDATE pelanggan 
 				SET ip_address='$request->ip_address', remote_web_state='$state'
 				WHERE gpon_onu='$gpon_onu'");
 			} else {
