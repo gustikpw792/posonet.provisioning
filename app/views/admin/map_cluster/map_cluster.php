@@ -407,6 +407,7 @@
                             <tr><th style="text-align:left;padding:4px 6px;">Interface</th><td style="text-align:left;padding:4px 6px;">${item.gpon_olt}</td></tr>
                             <tr><th style="text-align:left;padding:4px 6px;">ONU Type</th><td style="text-align:left;padding:4px 6px;">${item.onu_type}</td></tr>
                             <tr><th style="text-align:left;padding:4px 6px;">dB</th><td style="text-align:left;padding:4px 6px;">${item.onu_db}</td></tr>
+                            <tr><th style="text-align:left;padding:4px 6px;">SORT</th><td style="text-align:left;padding:4px 6px;">${item.sort}</td></tr>
                         </table>
                         `);
 
