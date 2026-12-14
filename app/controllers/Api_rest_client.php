@@ -898,10 +898,11 @@ _handled by %s_";
 		$server_ip = $_SERVER['SERVER_ADDR'] ?? gethostbyname(gethostname());
 
 		// 2. Ambil IP Remote (klien) yang sebenarnya
-		$remote_ip = $_SERVER['HTTP_X_FORWARDED_FOR']
-			?? $_SERVER['HTTP_CLIENT_IP']
-			?? $_SERVER['REMOTE_ADDR']
-			?? null;
+		// $remote_ip = $_SERVER['HTTP_X_FORWARDED_FOR']
+		// 	?? $_SERVER['HTTP_CLIENT_IP']
+		// 	?? $_SERVER['REMOTE_ADDR']
+		// 	?? null;
+		$remote_ip = $_SERVER['HTTP_HOST'];
 
 		$access_via = $_SERVER['REMOTE_ADDR'];
 
@@ -959,10 +960,66 @@ _handled by %s_";
 		];
 	}
 
+	public function cekSumberAkses()
+	{
+		// Ambil host yang diakses (hapus port jika ada, misal localhost:8080 -> localhost)
+		$host = explode(':', $_SERVER['HTTP_HOST'])[0];
+
+		// Ambil IP pengunjung
+		$clientIp = $_SERVER['REMOTE_ADDR'];
+
+		// 1. Cek apakah diakses via Localhost
+		if ($host === 'localhost' || $host === '127.0.0.1' || $host === '::1') {
+			return [
+				'status' => 'Lokal (Localhost)',
+				'metode' => 'Loopback',
+				'host'   => $host
+			];
+		}
+
+		// 2. Cek apakah $host adalah format IP Address
+		if (filter_var($host, FILTER_VALIDATE_IP)) {
+			// Cek apakah IP tersebut merupakan IP Privat (LAN) atau IP Publik
+			$isPublicIp = filter_var(
+				$host,
+				FILTER_VALIDATE_IP,
+				FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+			);
+
+			if ($isPublicIp) {
+				return [
+					'status' => 'Publik',
+					'metode' => 'IP Publik',
+					'host'   => $host
+				];
+			} else {
+				return [
+					'status' => 'Lokal (LAN)',
+					'metode' => 'IP Lokal',
+					'host'   => $host
+				];
+			}
+		}
+
+		// 3. Jika $host bukan IP dan bukan localhost, berarti diakses via Domain / Subdomain
+		// Kita pastikan juga apakah IP klien berasal dari jaringan luar atau lokal (misal split DNS)
+		$isClientPublic = filter_var(
+			$clientIp,
+			FILTER_VALIDATE_IP,
+			FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+		);
+
+		return [
+			'status' => $isClientPublic ? 'Publik' : 'Lokal (via Domain/Hosts)',
+			'metode' => 'Domain',
+			'host'   => $host
+		];
+	}
 
 	public function ispublic()
 	{
 		echo json_encode($this->_is_public_ip_access());
+		// echo json_encode($this->cekSumberAkses());
 	}
 
 	/***
