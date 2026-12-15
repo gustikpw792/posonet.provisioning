@@ -880,7 +880,14 @@ _handled by %s_";
 				],$ipRemote
 			);
 		} else {
-			$link = "http://$ipRemote";
+			$link = 'http://' . $statusIp['remote_ip'] . ":" . $this->ros['PORT_REMOTEWEB'];
+			$this->routermodel->setPublicRemoteOnt(
+				(object) [
+					'to-addresses' => $ipRemote,
+				],
+				$ipRemote
+			);
+			// $link = "http://$ipRemote";
 		}
 
 		echo json_encode([
