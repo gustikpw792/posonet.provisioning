@@ -1021,6 +1021,11 @@ _handled by %s_";
 		echo json_encode($this->_is_public_ip_access());
 		// echo json_encode($this->cekSumberAkses());
 	}
+	public function ispublic2()
+	{
+		// echo json_encode($this->_is_public_ip_access());
+		echo json_encode($this->cekSumberAkses());
+	}
 
 	/***
 	 * CHECK ONT MANUAL DELETE
