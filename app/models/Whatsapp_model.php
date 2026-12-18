@@ -105,4 +105,70 @@ class Whatsapp_model extends CI_Model {
                 ]));
         }
     }
+
+    public function send_message_psb_to_client($message, $contact) {
+        if (empty($this->warow['wa_notify_psb']) || $this->warow['wa_notify_psb'] == 'false') {
+            return ['message' => 'Notifikasi ke Client WhatsApp belum aktif!'];
+        // return $this->output
+            //     ->set_content_type('application/json')
+            //     ->set_output(json_encode([
+            //         'status'  => 'error',
+            //         'message' => 'Notifikasi ke Client WhatsApp belum aktif!'
+            //     ]));
+        }
+
+
+        // Contoh input nomor HP dari request (bisa dari POST data $this->input->post('phone'))
+        $rawPhone = '081340310250'; // Menerima: '081234567890', '+6281234567890', atau '81234567890'
+        $formattedChatId = $this->format_phone_number($contact); // Hasil: '6281234567890@c.us'
+
+        // Inisialisasi Guzzle Client
+        $client = new Client([
+            'base_uri' => $this->warow['wa_base_url'],
+            'timeout'  => 10.0,
+        ]);
+
+        $endpoint = '/api/sendText';
+        $apiKey   = $this->warow['wa_api_key'];
+
+        $payload = [
+            'chatId'  => $formattedChatId, #$formattedChatId,
+            'text'    => $message, #Halo! Ini pesan dikirim dengan nomor HP yang di-format otomatis.',
+            'session' => $this->warow['wa_session'],
+        ];
+        
+        // return $payload;
+
+        try {
+            $response = $client->post($endpoint, [
+                'headers' => [
+                    'Content-Type' => 'application/json',
+                    'X-Api-Key'    => $apiKey,
+                ],
+                'json' => $payload
+            ]);
+
+            $body = json_decode($response->getBody(), true);
+
+            return $body;
+        } catch (RequestException $e) {
+            $errorMessage = $e->getMessage();
+            $statusCode   = 500;
+
+            if ($e->hasResponse()) {
+                $statusCode   = $e->getResponse()->getStatusCode();
+                $errorMessage = (string) $e->getResponse()->getBody();
+            }
+
+            return ['message' => $errorMessage];
+
+            // return $this->output
+            //     ->set_content_type('application/json')
+            //     ->set_status_header($statusCode)
+            //     ->set_output(json_encode([
+            //         'status'  => 'error',
+            //         'message' => $errorMessage
+            //     ]));
+        }
+    }
 }

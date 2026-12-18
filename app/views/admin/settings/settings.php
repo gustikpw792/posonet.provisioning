@@ -253,26 +253,6 @@
 
                                             <form id="formWhatsApp" action="#" class="form-horizontal">
                                                 <div class="col-md-6 b-r">
-                                                    <div class="form-group"><label class="col-md-2 control-label">Base URL API</label>
-                                                        <div class="col-md-10"><input id="wa_base_url" type="text" name="wa_base_url" placeholder="http://IP:PORT/" class="form-control"> <span class="help-block m-b-none"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group"><label class="col-md-2 control-label">API Key</label>
-                                                        <div class="col-md-10"><input id="wa_api_key" type="text" name="wa_api_key" placeholder="xxxxxxxxxx" class="form-control"> <span class="help-block m-b-none"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group"><label class="col-md-2 control-label">Session Name</label>
-                                                        <div class="col-md-10"><input id="wa_session" type="text" name="wa_session" value="default" placeholder="default" class="form-control"> <span class="help-block m-b-none"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group"><label class="col-md-2 control-label">Chat Id ADMIN</label>
-                                                        <div class="col-md-10"><input type="text" name="wa_chat_id_admin" placeholder="628xxxxxxxxxx@c.us" class="form-control"> <span class="help-block m-b-none"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group"><label class="col-md-2 control-label">Chat Id GROUP</label>
-                                                        <div class="col-md-10"><input type="text" name="wa_chat_id_group" placeholder="xxxxxxxxxxxxxx@g.us" class="form-control"> <span class="help-block m-b-none"></span>
-                                                        </div>
-                                                    </div>
                                                     <div class="form-group"><label class="col-md-2 control-label">Mode</label>
                                                         <div class="col-md-10">
                                                             <div class="switch">
@@ -285,10 +265,44 @@
                                                                 </div>
                                                             </div>
                                                             <span class="help-block m-b-none">Enable or Disable service</span>
-
-                                                            <!-- <input type="text" name="wa_mode" placeholder="enable | disable" class="form-control"> <span class="help-block m-b-none"></span> -->
                                                         </div>
                                                     </div>
+                                                    <div class="form-group"><label class="col-md-2 control-label">Base URL API</label>
+                                                        <div class="col-md-10"><input id="wa_base_url" type="text" name="wa_base_url" placeholder="http://IP:PORT/" class="form-control"> <span class="help-block m-b-none"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group"><label class="col-md-2 control-label">API Key</label>
+                                                        <div class="col-md-10"><input id="wa_api_key" type="text" name="wa_api_key" placeholder="xxxxxxxxxx" class="form-control"> <span class="help-block m-b-none"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group"><label class="col-md-2 control-label">Session Name</label>
+                                                        <div class="col-md-10"><input id="wa_session" type="text" name="wa_session" value="default" placeholder="default" class="form-control"> <span class="help-block m-b-none"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group"><label class="col-md-2 control-label">ChatId ADMIN</label>
+                                                        <div class="col-md-10"><input type="text" name="wa_chat_id_admin" placeholder="628xxxxxxxxxx@c.us" class="form-control"> <span class="help-block m-b-none"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group"><label class="col-md-2 control-label">ChatId GROUP</label>
+                                                        <div class="col-md-10"><input type="text" name="wa_chat_id_group" placeholder="xxxxxxxxxxxxxx@g.us" class="form-control"> <span class="help-block m-b-none"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group"><label class="col-md-2 control-label">Notify PSB</label>
+                                                        <div class="col-md-10">
+                                                            <div class="switch">
+                                                                <div class="onoffswitch">
+                                                                    <input type="checkbox" name="wa_mode_psb" class="onoffswitch-checkbox form-control" id="waFlipswitchPsb" onchange="handleSwitchChangeWa(this)">
+                                                                    <label class="onoffswitch-label" for="waFlipswitchPsb">
+                                                                        <span class="onoffswitch-inner"></span>
+                                                                        <span class="onoffswitch-switch"></span>
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                            <span class="help-block m-b-none">Kirim notifikasi PSB ke Pelanggan</span>
+                                                        </div>
+
+                                                    </div>
+
 
                                                     <button type="button" class="btn btn-primary btn-block" id="btnSaveWa" onclick="save('whatsapp')">Save</button>
                                                 </div>

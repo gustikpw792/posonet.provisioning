@@ -167,6 +167,10 @@ class Settings extends CI_Controller {
 				'option_id' => 46,
 				'option_value' => $this->input->post('wa_mode'),
 			),
+			array(
+				'option_id' => 47,
+				'option_value' => $this->input->post('wa_notify_psb'),
+			),
 		);
 
 		$this->db->update_batch('settings', $data, 'option_id'); 
