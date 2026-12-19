@@ -187,13 +187,28 @@ class Api_telegrambot_model extends CI_Model
     public function notifNewClientToAdmin($no_pelanggan, $sendContact = true, $watermark = true)
     {
         $data = $this->buildNotification($no_pelanggan, true, true);
-        $feedback = $this->telegram->sendMessage($data['telegram_message']);
-        $kontak = $this->telegram->sendContact($data['telegram_contact']);
+        $telegram = "";
+
+        if (empty($this->tgrow['tg_enable']) || $this->tgrow['tg_enable'] == 'false') {
+            $telegram = ['message' => 'Notifikasi ke Telegram nonaktif!'];
+        } else {
+            $telegram = $this->telegram->sendMessage($data['telegram_message']);
+            $kontak = $this->telegram->sendContact($data['telegram_contact']);
+        }
 
         // if ($this->tgrow['ruangwa_enable']) {
         //     $this->load->model('Ruangwa_model', 'ruangwa');
         //     $wa = $this->ruangwa->sendMessageRegisterSuccess($data['wa_message']);
         // }
+
+        // send notification to Client whatsapp
+        $this->load->model('Whatsapp_model', 'waModel');
+        $whatsApp = $this->waModel->send_message_psb_to_client($data['wa_message']['message'], $data['wa_message']['number']);
+        
+        
+        $data['telegram'] = $telegram;
+        $data['whatsapp'] = $whatsApp;
+
         return $data;
     }
 

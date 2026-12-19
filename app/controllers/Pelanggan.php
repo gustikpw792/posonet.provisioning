@@ -432,13 +432,13 @@ class Pelanggan extends CI_Controller
 		//send new client data to Admin telegram
 		$this->load->model('Api_telegrambot_model','telegramModel');
 		
-		$telegram = $this->telegramModel->notifNewClientToAdmin($data['no_pelanggan']);
+		$notification = $this->telegramModel->notifNewClientToAdmin($data['no_pelanggan']);
 
 		echo json_encode(
 			array(
 				"status" => TRUE,
 				"callback" => $onu,
-				"telegram" => (!isset($telegram)) ? [] : $telegram,
+				"notification" => (!isset($notification)) ? [] : $notification,
 				"message" => $error
 			),
 		);

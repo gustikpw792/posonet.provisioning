@@ -107,14 +107,12 @@ class Whatsapp_model extends CI_Model {
     }
 
     public function send_message_psb_to_client($message, $contact) {
-        if (empty($this->warow['wa_notify_psb']) || $this->warow['wa_notify_psb'] == 'false') {
-            return ['message' => 'Notifikasi ke Client WhatsApp belum aktif!'];
-        // return $this->output
-            //     ->set_content_type('application/json')
-            //     ->set_output(json_encode([
-            //         'status'  => 'error',
-            //         'message' => 'Notifikasi ke Client WhatsApp belum aktif!'
-            //     ]));
+        if (empty($this->warow['wa_mode']) || $this->warow['wa_mode'] == 'false') {
+            return 'WhatsApp belum aktif!';
+        } else {
+            if (empty($this->warow['wa_notify_psb']) || $this->warow['wa_notify_psb'] == 'false') {
+                return 'Notifikasi PSB ke Client WhatsApp belum aktif!';
+            }
         }
 
 

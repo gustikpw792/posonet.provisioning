@@ -92,6 +92,12 @@
                 $('[name="tg_chat_id_teknisi"]').val(data["tg_chat_id_teknisi"]);
                 $('[name="tg_chat_id_group"]').val(data["tg_chat_id_group"]);
 
+                if (data["tg_enable"] == 'true') {
+                    $('#TgFlipswitch').prop('checked', true);
+                } else {
+                    $('#TgFlipswitch').prop('checked', false);
+                }
+
                 console.log(data);
             }, 'json');
     }
@@ -184,6 +190,8 @@
                     tg_chat_id_admin: $('[name="tg_chat_id_admin"]').val(),
                     tg_chat_id_teknisi: $('[name="tg_chat_id_teknisi"]').val(),
                     tg_chat_id_group: $('[name="tg_chat_id_group"]').val(),
+                    tg_enable: $('#TgFlipswitch').prop('checked'),
+
                 },
                 function(data, status) {
                     if (status) {
@@ -237,6 +245,18 @@
         } else {
             console.log("Status: DISABLED");
             $('#waFlipswitchPsb').prop('checked', false);
+            // Tambahkan fungsi/aksi saat di-Disable di sini
+        }
+    }
+
+    function handleSwitchChangeTgEnable(checkbox) {
+        if (checkbox.checked) {
+            $('#TgFlipswitch').prop('checked', true);
+            console.log("Status: ENABLED");
+            // Tambahkan fungsi/aksi saat di-Enable di sini
+        } else {
+            console.log("Status: DISABLED");
+            $('#TgFlipswitch').prop('checked', false);
             // Tambahkan fungsi/aksi saat di-Disable di sini
         }
     }

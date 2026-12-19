@@ -129,6 +129,10 @@ class Settings extends CI_Controller {
 				'option_id' => 35,
 				'option_value' => $this->input->post('tg_chat_id_group'),
 			),
+			array(
+				'option_id' => 48,
+				'option_value' => $this->input->post('tg_enable'),
+			),
 		);
 
 		$this->db->update_batch('settings', $data, 'option_id'); 

@@ -238,7 +238,24 @@
                                                         </div>
                                                     </div>
 
+                                                    <div class="form-group"><label class="col-md-2 control-label">Mode</label>
+                                                        <div class="col-md-10">
+                                                            <div class="switch">
+                                                                <div class="onoffswitch">
+                                                                    <input type="checkbox" name="tg_enable" class="onoffswitch-checkbox form-control" id="TgFlipswitch" onchange="handleSwitchChangeTgEnable(this)">
+                                                                    <label class="onoffswitch-label" for="TgFlipswitch">
+                                                                        <span class="onoffswitch-inner"></span>
+                                                                        <span class="onoffswitch-switch"></span>
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                            <span class="help-block m-b-none">Enable or Disable service</span>
+                                                        </div>
+                                                    </div>
+<br><br>
                                                     <button type="button" class="btn btn-primary btn-block" id="btnSaveTgBot" onclick="save('tg_bot')">Save Notif</button>
+
+
                                                 </div>
 
                                                 <div class="col-md-6">
