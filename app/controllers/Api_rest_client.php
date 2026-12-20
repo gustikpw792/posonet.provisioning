@@ -880,14 +880,18 @@ _handled by %s_";
 				],$ipRemote
 			);
 		} else {
-			$link = 'http://' . $statusIp['remote_ip'] . ":" . $this->ros['PORT_REMOTEWEB'];
-			$this->routermodel->setPublicRemoteOnt(
-				(object) [
-					'to-addresses' => $ipRemote,
-				],
-				$ipRemote
-			);
-			// $link = "http://$ipRemote";
+			if ($statusIp['remote_ip'] === 'localhost' || $statusIp['remote_ip'] === '127.0.0.1' || $statusIp['remote_ip'] === '::1') {
+				$link = "http://$ipRemote";
+			} else {
+				$link = 'http://' . $statusIp['remote_ip'] . ":" . $this->ros['PORT_REMOTEWEB'];
+				$this->routermodel->setPublicRemoteOnt(
+					(object) [
+						'to-addresses' => $ipRemote,
+					],
+					$ipRemote
+				);
+
+			}
 		}
 
 		echo json_encode([
